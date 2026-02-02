@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# 🔍 User Filter App (React + TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and interactive **user filtering application** built with **React**, **TypeScript**, and **Tailwind CSS**.  
+You can search users by name, list all users, and remove users dynamically from the UI.
 
-Currently, two official plugins are available:
+<img width="1152" height="596" alt="Ekran görüntüsü 2026-02-02 222606" src="https://github.com/user-attachments/assets/716788f2-eac2-41cf-8f98-177bbfb44daf" />
+<img width="1148" height="227" alt="Ekran görüntüsü 2026-02-02 222620" src="https://github.com/user-attachments/assets/9e290823-21ac-4431-b826-ef0727bf1db3" />
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🔎 **Search users by name**
+- 📋 **Show all users**
+- ❌ **Delete users with a single click**
+- ⚡ **Fast and reactive UI**
+- 🎨 **Styled with Tailwind CSS**
+- 🧠 **Written in TypeScript for type safety**
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+![React](https://img.shields.io/badge/React-18-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3-blue?logo=tailwindcss)
+![Vite](https://img.shields.io/badge/Vite-⚡-purple?logo=vite)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 📂 Project Structure
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+<img width="486" height="580" alt="image" src="https://github.com/user-attachments/assets/d0b114a2-7612-4aff-9310-c24c45a49dd9" />
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🧩 Filtering Logic
+
+const filteredUsers =
+  input === "__ALL__"
+    ? users
+    : users.filter(user =>
+        user.name.toLowerCase().includes(input.toLowerCase())
+      );
+      
+Ara → filters users by input text
+Hepsini Göster → displays all users
+
+  Input Filtering
+  
+{input !== "" &&
+          filteredUsers.map(user => (
+            <div
+              key={user.id}
+              className="..."
+            >
+              {user.name}
+              <CloseIcon
+                className="..."
+                onClick={() => handleDelete(user.id)}
+                />
+
+
+## Installation
+
+git clone https://github.com/your-username/your-repo-name.git
+
+cd your-repo-name
+
+npm install
+
+npm run dev
+
+👤 Author
+
+Özcan Ülger
+
+-💼 [LinkedIn](https://www.linkedin.com/in/ozcan-ulger-39b4ba65/)
+
+-📧 Email: ozcan.ulger@gmail.com
+
+
