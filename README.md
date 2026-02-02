@@ -43,6 +43,7 @@ const filteredUsers =
       );
       
 Ara → filters users by input text
+
 Hepsini Göster → displays all users
 
   Input Filtering
